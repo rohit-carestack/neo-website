@@ -162,13 +162,21 @@ document.addEventListener('DOMContentLoaded', function() {
         for (let i = 0; i < contentPanels.length; i++) {
             const panel = contentPanels[i];
             const panelTop = panel.offsetTop;
-            const nextPanelTop = i < contentPanels.length - 1 ? contentPanels[i + 1].offsetTop : Infinity;
             
-            // Switch to this panel only when we're past its midpoint to the next panel
-            const switchThreshold = panelTop + ((nextPanelTop - panelTop) * 0.3);
-            
-            if (stickyPoint >= switchThreshold) {
-                currentPanelIndex = i;
+            // For the last panel, use a special threshold so it activates when we're close to its top
+            if (i === contentPanels.length - 1) {
+                // Activate the last panel when sticky point is past its top position
+                if (stickyPoint >= panelTop) {
+                    currentPanelIndex = i;
+                }
+            } else {
+                const nextPanelTop = contentPanels[i + 1].offsetTop;
+                // Switch to this panel only when we're past its midpoint to the next panel
+                const switchThreshold = panelTop + ((nextPanelTop - panelTop) * 0.3);
+                
+                if (stickyPoint >= switchThreshold) {
+                    currentPanelIndex = i;
+                }
             }
         }
 
