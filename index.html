@@ -10,16 +10,19 @@
     <div class="container">
         <header class="header">
             <nav class="nav">
-                <div class="logo" id="logo-toggle" title="Click to toggle platform type">NEO</div>
-                <div class="nav-links">
+                <div class="logo" id="logo-toggle" title="Click to cycle through color themes">NEO</div>
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span class="menu-icon">☰</span>
+                </button>
+                <div class="nav-links mobile-hidden" id="nav-links">
                     <a href="#features">Features</a>
                     <a href="#integrations">Integrations</a>
                     <a href="#who-we-serve">Who we serve</a>
                     <a href="#comparison">Comparison</a>
                     <a href="#blog">Blog</a>
                     <a href="#faqs">FAQs</a>
+                    <button class="cta-button">Schedule a Walkthrough</button>
                 </div>
-                <button class="cta-button">Schedule a Walkthrough</button>
             </nav>
         </header>
 
@@ -243,6 +246,88 @@
                         </div>
                         <div class="panel-infographic">
                             <div class="infographic-placeholder">Infographic / Demo Placeholder</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EMR Integration Section -->
+        <section class="emr-integration-section">
+            <div class="emr-container">
+                <div class="emr-header">
+                    <div class="emr-badge">DEEP EMR INTEGRATION</div>
+                    <h2 class="emr-title">Work Directly From Neo. <br>No Context Switching.</h2>
+                    <p class="emr-description">Neo isn't just connected to your EMR—it's deeply integrated. Handle critical workflows without ever leaving the platform.</p>
+                </div>
+
+                <div class="emr-actions-grid">
+                    <div class="emr-action-card">
+                        <div class="action-icon-wrapper">
+                            <svg class="action-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="action-title">Create Patients</h3>
+                        <p class="action-description">Add new patients directly from Neo with auto-populated demographic data. Syncs instantly to your EMR.</p>
+                        <div class="action-badge">Two-Way Sync</div>
+                    </div>
+
+                    <div class="emr-action-card">
+                        <div class="action-icon-wrapper">
+                            <svg class="action-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="12" y1="18" x2="12" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="9" y1="15" x2="15" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="action-title">Open Cases</h3>
+                        <p class="action-description">Create a case directly from Neo when you receive a referral. Attach referrals instantly and sync to your EMR.</p>
+                        <div class="action-badge">Instant Update</div>
+                    </div>
+
+                    <div class="emr-action-card">
+                        <div class="action-icon-wrapper">
+                            <svg class="action-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9 15h6M9 11h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="action-title">Update Benefits</h3>
+                        <p class="action-description">Push Deep Verification™ reports straight to your EMR. No copy-paste, no double entry, no errors.</p>
+                        <div class="action-badge">One-Click Push</div>
+                    </div>
+
+                    <div class="emr-action-card">
+                        <div class="action-icon-wrapper">
+                            <svg class="action-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="action-title">Pull Patient Data</h3>
+                        <p class="action-description">Access patient profiles and appointment data from your EMR to power AI-driven follow-ups and reactivation campaigns.</p>
+                        <div class="action-badge">Live Data</div>
+                    </div>
+                </div>
+
+                <div class="emr-footer">
+                    <div class="emr-footer-content">
+                        <div class="emr-compatibility">
+                            <svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <polyline points="22 4 12 14.01 9 11.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Works with <strong>any therapy EMR</strong> — WebPT, Raintree, Clinicient, and more</span>
+                        </div>
+                        <div class="emr-compatibility">
+                            <svg class="check-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <polyline points="22 4 12 14.01 9 11.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span><strong>Real-time sync</strong> keeps your team on the same page</span>
                         </div>
                     </div>
                 </div>

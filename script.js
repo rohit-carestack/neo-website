@@ -6,40 +6,119 @@ if (history.scrollRestoration) {
 // Immediately force to top
 window.scrollTo(0, 0);
 
-// Platform type toggle functionality
-let platformType = 'growth'; // 'growth' or 'communication'
-const platformTexts = {
-    growth: 'Phone System & Practice Growth Platform',
-    communication: 'Phone System & Communication Platform'
-};
+// Color theme cycling functionality
+const themes = [
+    { class: '', name: 'Monochrome' },
+    { class: 'theme-medical-blue', name: 'Medical Blue' },
+    { class: 'theme-modern-purple', name: 'Modern Purple' },
+    { class: 'theme-warm-minimalist', name: 'Warm Minimalist' },
+    { class: 'theme-healthcare-teal', name: 'Healthcare Teal' }
+];
 
-// Toggle platform type when logo is clicked
+let currentThemeIndex = 0;
+
+// Mobile menu toggle functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    
+    if (mobileMenuToggle && navLinks) {
+        mobileMenuToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            navLinks.classList.toggle('mobile-hidden');
+            
+            // Change icon when menu is open/closed
+            const menuIcon = mobileMenuToggle.querySelector('.menu-icon');
+            if (navLinks.classList.contains('mobile-hidden')) {
+                menuIcon.textContent = '☰';
+            } else {
+                menuIcon.textContent = '✕';
+            }
+        });
+        
+        // Close menu when clicking on a link or button
+        const navLinksItems = navLinks.querySelectorAll('a, button');
+        navLinksItems.forEach(item => {
+            item.addEventListener('click', function() {
+                navLinks.classList.add('mobile-hidden');
+                const menuIcon = mobileMenuToggle.querySelector('.menu-icon');
+                menuIcon.textContent = '☰';
+            });
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!navLinks.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
+                navLinks.classList.add('mobile-hidden');
+                const menuIcon = mobileMenuToggle.querySelector('.menu-icon');
+                menuIcon.textContent = '☰';
+            }
+        });
+    }
+});
+
+// Toggle theme when logo is clicked
 document.addEventListener('DOMContentLoaded', function() {
     const logoToggle = document.getElementById('logo-toggle');
-    const platformTitle = document.getElementById('platform-title');
     
-    if (logoToggle && platformTitle) {
+    if (logoToggle) {
         logoToggle.addEventListener('click', function() {
-            // Toggle the platform type
-            platformType = platformType === 'growth' ? 'communication' : 'growth';
+            // Cycle to next theme
+            const previousTheme = themes[currentThemeIndex];
+            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+            const newTheme = themes[currentThemeIndex];
             
-            // Update the text with a smooth transition
-            platformTitle.style.opacity = '0';
+            // Remove old theme class
+            if (previousTheme.class) {
+                document.body.classList.remove(previousTheme.class);
+            }
             
-            setTimeout(() => {
-                platformTitle.textContent = platformTexts[platformType];
-                platformTitle.style.opacity = '1';
-            }, 200);
+            // Add new theme class
+            if (newTheme.class) {
+                document.body.classList.add(newTheme.class);
+            }
             
-            // Add a visual feedback to the logo
+            // Visual feedback
             logoToggle.style.transform = 'scale(0.95)';
             setTimeout(() => {
                 logoToggle.style.transform = 'scale(1)';
             }, 150);
+            
+            // Show theme name briefly
+            const themeIndicator = document.createElement('div');
+            themeIndicator.textContent = newTheme.name;
+            themeIndicator.style.cssText = `
+                position: fixed;
+                top: 100px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--primary-color);
+                color: white;
+                padding: 12px 24px;
+                border-radius: 50px;
+                font-size: 14px;
+                font-weight: 600;
+                z-index: 10000;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+                pointer-events: none;
+            `;
+            document.body.appendChild(themeIndicator);
+            
+            setTimeout(() => {
+                themeIndicator.style.opacity = '1';
+            }, 10);
+            
+            setTimeout(() => {
+                themeIndicator.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(themeIndicator);
+                }, 300);
+            }, 1500);
         });
     }
 
-// Fade animation for hero subtitle text
+    // Fade animation for hero subtitle text
     // Force to top on DOM ready
     window.scrollTo(0, 0);
     
